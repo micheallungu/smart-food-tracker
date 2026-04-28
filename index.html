@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#2ecc71">
+    <title>Smart Local Food Waste Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <button id="install-button" class="install-button hidden">Install App</button>
+    <div id="offline-toast" class="offline-toast hidden">You are offline. The app is running in Offline Mode.</div>
+    <div id="success-toast" class="success-toast hidden">Item Logged!</div>
+    <!-- Header Section -->
+    <header>
+        <nav>
+            <div class="nav-container">
+                <h1 class="logo">Smart Local Food Waste Tracker</h1>
+                <ul class="nav-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Reduce Food Waste with <span class="highlight">Smart Tracking</span></h1>
+            <p class="hero-subtitle">Local Food Waste Tracker | Sustainable Solutions</p>
+            <p class="hero-description">Monitor, analyze, and minimize food waste in your community with our intelligent tracking system.</p>
+            <a href="#contact" class="cta-button">Get Started</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About the Tracker</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>The Smart Local Food Waste Tracker is an innovative solution designed to help communities monitor and reduce food waste. Developed by Micheal Lungu, this platform uses smart technology to track food consumption patterns, identify waste hotspots, and provide actionable insights for sustainable practices.</p>
+                    <p>By leveraging data analytics and user-friendly interfaces, the tracker empowers individuals, businesses, and local governments to make informed decisions that minimize environmental impact and promote food security.</p>
+                </div>
+                <div class="about-image">
+                    <!-- Add tracker visualization here -->
+                    <div class="placeholder-image">Tracker Dashboard</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <h2>Key Features</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Real-Time Monitoring</h3>
+                    <p>Track food waste in real-time with sensors and IoT devices integrated into local food systems.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Data Analytics</h3>
+                    <p>Analyze waste patterns using advanced algorithms to identify trends and optimize resource allocation.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Community Dashboard</h3>
+                    <p>Interactive dashboards for communities to visualize data, set goals, and track progress towards waste reduction.</p>
+                </div>
+                <div class="service-card">
+                    <h3>Sustainability Reports</h3>
+                    <p>Generate detailed reports on environmental impact, cost savings, and recommendations for improvement.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Data Collection</h3>
+                    <p>Sensors and user inputs collect data on food production, consumption, and waste at various points in the supply chain.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Processing & Analysis</h3>
+                    <p>Advanced algorithms process the data to identify waste patterns, predict future trends, and generate insights.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Visualization & Reporting</h3>
+                    <p>User-friendly dashboards and reports present the data in an accessible format for decision-making.</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Actionable Recommendations</h3>
+                    <p>The system provides tailored recommendations to reduce waste, optimize resources, and improve sustainability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2>Related Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <h3>Community Pilot Program</h3>
+                    <p>A pilot implementation in a local community, tracking waste from restaurants and grocery stores, resulting in 30% waste reduction.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">View Case Study</a>
+                        <a href="#" class="project-link">Demo</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>IoT Sensor Integration</h3>
+                    <p>Development of custom IoT sensors for real-time food waste monitoring in supply chains.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">Technical Details</a>
+                        <a href="#" class="project-link">GitHub</a>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <h3>Data Analytics Platform</h3>
+                    <p>Backend platform for processing large datasets and generating predictive analytics for waste management.</p>
+                    <div class="project-links">
+                        <a href="#" class="project-link">API Docs</a>
+                        <a href="#" class="project-link">Source Code</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tracker Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Food Waste Tracker</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p>Use this form to log food waste items for Lusaka. Add the food item, quantity, expiry date, category, and any storage notes to keep track of everything.</p>
+                    <div class="contact-details">
+                        <p><strong>Developer:</strong> Micheal Lungu</p>
+                        <p><strong>Email:</strong> micheallungu230@gmail.com</p>
+                        <p><strong>Phone:</strong> 0963597319</p>
+                        <p><strong>Location:</strong> Lusaka, Zambia</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="#" class="social-link">LinkedIn</a>
+                        <a href="#" class="social-link">GitHub</a>
+                        <a href="#" class="social-link">Twitter</a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <div id="auth-section">
+                        <div id="auth-forms">
+                            <form id="signup-form" class="auth-form">
+                                <h3>Sign Up</h3>
+                                <div class="form-group">
+                                    <label for="signup-email">Email</label>
+                                    <input type="email" id="signup-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="signup-password">Password</label>
+                                    <input type="password" id="signup-password" required>
+                                </div>
+                                <button type="submit" class="submit-button">Sign Up</button>
+                            </form>
+                            <form id="login-form" class="auth-form">
+                                <h3>Log In</h3>
+                                <div class="form-group">
+                                    <label for="login-email">Email</label>
+                                    <input type="email" id="login-email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="login-password">Password</label>
+                                    <input type="password" id="login-password" required>
+                                </div>
+                                <button type="submit" class="submit-button">Log In</button>
+                            </form>
+                        </div>
+                        <div id="user-info" class="hidden">
+                            <p>Welcome, <span id="user-email"></span>!</p>
+                            <button id="logout-btn" class="submit-button">Log Out</button>
+                        </div>
+                    </div>
+                    <form id="tracker-form" class="hidden">
+                        <div class="form-group">
+                            <label for="food-item">Food Item Name</label>
+                            <input type="text" id="food-item" name="food-item" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <input type="text" id="quantity" name="quantity" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="date" id="expiry-date" name="expiry-date" required>
+                        </div>
+                        <div class="category-tags">
+                            <label>Quick Category Tags:</label>
+                            <button type="button" class="category-btn" data-category="Vegetables">Vegetables</button>
+                            <button type="button" class="category-btn" data-category="Fruit">Fruit</button>
+                            <button type="button" class="category-btn" data-category="Dairy">Dairy</button>
+                            <button type="button" class="category-btn" data-category="Cooked Food">Cooked Food</button>
+                        </div>
+                        <div class="form-group">
+                            <label for="storage-notes">Storage Notes</label>
+                            <textarea id="storage-notes" name="storage-notes" required></textarea>
+                        </div>
+                        <input type="hidden" id="category" name="category">
+                        <button type="submit" class="submit-button">Add to Tracker</button>
+                    </form>
+                </div>
+            </div>
+            <div id="tracker-dashboard" class="tracker-dashboard hidden">
+                <h3>Food Waste Tracker Dashboard</h3>
+                <table id="tracker-table">
+                    <thead>
+                        <tr>
+                            <th>Food Item</th>
+                            <th>Quantity</th>
+                            <th>Expiry Date</th>
+                            <th>Category</th>
+                            <th>Storage Notes</th>
+                            <th>Condition</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tracker-body">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Smart Local Food Waste Tracker. Developed by Micheal Lungu.</p>
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+</html>
