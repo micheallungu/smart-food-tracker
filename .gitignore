@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.*
+!.env.example
+food_tracker.db
+__pycache__/
+.venv/
+venv/
+dist/

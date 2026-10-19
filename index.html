@@ -3,17 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2ecc71">
+    <meta name="theme-color" content="#1f6b4a">
+    <meta name="description" content="Track your food inventory, storage notes, and expiry dates to help reduce household food waste.">
     <title>Smart Local Food Waste Tracker</title>
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
-    <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+    <link rel="icon" type="image/svg+xml" href="assets/food-tracker-icon.svg">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
+    <a class="skip-link" href="#contact">Skip to tracker</a>
     <button id="install-button" class="install-button hidden">Install App</button>
     <div id="offline-toast" class="offline-toast hidden">You are offline. The app is running in Offline Mode.</div>
-    <div id="success-toast" class="success-toast hidden">Item Logged!</div>
+    <div id="success-toast" class="success-toast hidden" role="status" aria-live="polite">Item saved.</div>
     <!-- Header Section -->
     <header>
         <nav>
@@ -22,9 +24,8 @@
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
                     <li><a href="#features">Features</a></li>
-                    <li><a href="#how-it-works">How It Works</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#how-it-works">How it works</a></li>
+                    <li><a id="tracker-nav-link" href="#contact">My Tracker</a></li>
                 </ul>
             </div>
         </nav>
@@ -36,7 +37,7 @@
             <h1>Reduce Food Waste with <span class="highlight">Smart Tracking</span></h1>
             <p class="hero-subtitle">Local Food Waste Tracker | Sustainable Solutions</p>
             <p class="hero-description">Monitor, analyze, and minimize food waste in your community with our intelligent tracking system.</p>
-            <a href="#contact" class="cta-button">Get Started</a>
+            <a href="#contact" class="cta-button">Open My Tracker</a>
         </div>
     </section>
 
@@ -46,8 +47,8 @@
             <h2>About the Tracker</h2>
             <div class="about-content">
                 <div class="about-text">
-                    <p>The Smart Local Food Waste Tracker is an innovative solution designed to help communities monitor and reduce food waste. Developed by Micheal Lungu, this platform uses smart technology to track food consumption patterns, identify waste hotspots, and provide actionable insights for sustainable practices.</p>
-                    <p>By leveraging data analytics and user-friendly interfaces, the tracker empowers individuals, businesses, and local governments to make informed decisions that minimize environmental impact and promote food security.</p>
+                    <p>The Smart Local Food Waste Tracker helps households and community teams keep a clear inventory of food, quantities, storage notes, and expiry dates.</p>
+                    <p>Sign in to keep your list associated with your account, spot items that need attention, and make better use of food before it goes to waste.</p>
                 </div>
                 <div class="about-image">
                     <!-- Add tracker visualization here -->
@@ -63,20 +64,20 @@
             <h2>Key Features</h2>
             <div class="services-grid">
                 <div class="service-card">
-                    <h3>Real-Time Monitoring</h3>
-                    <p>Track food waste in real-time with sensors and IoT devices integrated into local food systems.</p>
+                    <h3>Expiry Overview</h3>
+                    <p>See which items are fresh, nearing expiry, or past their expiry date.</p>
                 </div>
                 <div class="service-card">
-                    <h3>Data Analytics</h3>
-                    <p>Analyze waste patterns using advanced algorithms to identify trends and optimize resource allocation.</p>
+                    <h3>Personal Inventory</h3>
+                    <p>Record quantities, categories, expiry dates, and storage notes in one place.</p>
                 </div>
                 <div class="service-card">
-                    <h3>Community Dashboard</h3>
-                    <p>Interactive dashboards for communities to visualize data, set goals, and track progress towards waste reduction.</p>
+                    <h3>Quick Filters</h3>
+                    <p>Search your items and filter by condition to find what needs attention.</p>
                 </div>
                 <div class="service-card">
-                    <h3>Sustainability Reports</h3>
-                    <p>Generate detailed reports on environmental impact, cost savings, and recommendations for improvement.</p>
+                    <h3>Storage Guidance</h3>
+                    <p>Use category-based storage notes to help keep food fresh for longer.</p>
                 </div>
             </div>
         </div>
@@ -88,20 +89,20 @@
             <h2>How It Works</h2>
             <div class="skills-grid">
                 <div class="skill-card">
-                    <h3>Data Collection</h3>
-                    <p>Sensors and user inputs collect data on food production, consumption, and waste at various points in the supply chain.</p>
+                    <h3>Log an Item</h3>
+                    <p>Add the food name, quantity, category, expiry date, and any storage notes.</p>
                 </div>
                 <div class="skill-card">
-                    <h3>Processing & Analysis</h3>
-                    <p>Advanced algorithms process the data to identify waste patterns, predict future trends, and generate insights.</p>
+                    <h3>Review Your List</h3>
+                    <p>Your inventory is sorted by expiry date, with counts for items that are expiring or expired.</p>
                 </div>
                 <div class="skill-card">
-                    <h3>Visualization & Reporting</h3>
-                    <p>User-friendly dashboards and reports present the data in an accessible format for decision-making.</p>
+                    <h3>Find What Matters</h3>
+                    <p>Search food names and notes, or filter the list by condition.</p>
                 </div>
                 <div class="skill-card">
-                    <h3>Actionable Recommendations</h3>
-                    <p>The system provides tailored recommendations to reduce waste, optimize resources, and improve sustainability.</p>
+                    <h3>Use Food in Time</h3>
+                    <p>Check the tracker regularly and prioritize items approaching their expiry date.</p>
                 </div>
             </div>
         </div>
@@ -110,31 +111,19 @@
     <!-- Projects Section -->
     <section id="projects">
         <div class="container">
-            <h2>Related Projects</h2>
+            <h2>Data &amp; Access</h2>
             <div class="projects-grid">
                 <div class="project-card">
-                    <h3>Community Pilot Program</h3>
-                    <p>A pilot implementation in a local community, tracking waste from restaurants and grocery stores, resulting in 30% waste reduction.</p>
-                    <div class="project-links">
-                        <a href="#" class="project-link">View Case Study</a>
-                        <a href="#" class="project-link">Demo</a>
-                    </div>
+                    <h3>Account Required</h3>
+                    <p>Create an account or sign in to access your inventory. Password reset links are sent to your registered email.</p>
                 </div>
                 <div class="project-card">
-                    <h3>IoT Sensor Integration</h3>
-                    <p>Development of custom IoT sensors for real-time food waste monitoring in supply chains.</p>
-                    <div class="project-links">
-                        <a href="#" class="project-link">Technical Details</a>
-                        <a href="#" class="project-link">GitHub</a>
-                    </div>
+                    <h3>Your Inventory</h3>
+                    <p>Food entries are linked to your account. The database must have row-level security enabled to restrict access to your own records.</p>
                 </div>
                 <div class="project-card">
-                    <h3>Data Analytics Platform</h3>
-                    <p>Backend platform for processing large datasets and generating predictive analytics for waste management.</p>
-                    <div class="project-links">
-                        <a href="#" class="project-link">API Docs</a>
-                        <a href="#" class="project-link">Source Code</a>
-                    </div>
+                    <h3>Offline Availability</h3>
+                    <p>The app shell can be cached for offline access. Signing in and saving or syncing food entries require an internet connection.</p>
                 </div>
             </div>
         </div>
@@ -146,31 +135,25 @@
             <h2>Food Waste Tracker</h2>
             <div class="contact-content">
                 <div class="contact-info">
-                    <p>Use this form to log food waste items for Lusaka. Add the food item, quantity, expiry date, category, and any storage notes to keep track of everything.</p>
+                    <p>Keep a private, account-linked record of food, quantities, expiry dates, and storage notes. Your inventory is only available after you sign in.</p>
                     <div class="contact-details">
-                        <p><strong>Developer:</strong> Micheal Lungu</p>
-                        <p><strong>Email:</strong> micheallungu230@gmail.com</p>
-                        <p><strong>Phone:</strong> 0963597319</p>
                         <p><strong>Location:</strong> Lusaka, Zambia</p>
-                    </div>
-                    <div class="social-links">
-                        <a href="#" class="social-link">LinkedIn</a>
-                        <a href="#" class="social-link">GitHub</a>
-                        <a href="#" class="social-link">Twitter</a>
                     </div>
                 </div>
                 <div class="contact-form">
                     <div id="auth-section">
+                        <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
                         <div id="auth-forms">
                             <form id="signup-form" class="auth-form">
                                 <h3>Sign Up</h3>
                                 <div class="form-group">
                                     <label for="signup-email">Email</label>
-                                    <input type="email" id="signup-email" required>
+                                    <input type="email" id="signup-email" autocomplete="email" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="signup-password">Password</label>
-                                    <input type="password" id="signup-password" required>
+                                    <input type="password" id="signup-password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+                                    <small id="password-hint">Use at least 8 characters.</small>
                                 </div>
                                 <button type="submit" class="submit-button">Sign Up</button>
                             </form>
@@ -178,28 +161,48 @@
                                 <h3>Log In</h3>
                                 <div class="form-group">
                                     <label for="login-email">Email</label>
-                                    <input type="email" id="login-email" required>
+                                    <input type="email" id="login-email" autocomplete="email" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="login-password">Password</label>
-                                    <input type="password" id="login-password" required>
+                                    <input type="password" id="login-password" autocomplete="current-password" required>
                                 </div>
                                 <button type="submit" class="submit-button">Log In</button>
+                                <button type="button" id="reset-password-btn" class="text-button">Forgot password?</button>
                             </form>
                         </div>
                         <div id="user-info" class="hidden">
                             <p>Welcome, <span id="user-email"></span>!</p>
+                            <a id="user-dashboard-link" class="dashboard-link" href="#tracker-dashboard">Open My Tracker</a>
                             <button id="logout-btn" class="submit-button">Log Out</button>
                         </div>
                     </div>
                     <form id="tracker-form" class="hidden">
                         <div class="form-group">
                             <label for="food-item">Food Item Name</label>
-                            <input type="text" id="food-item" name="food-item" required>
+                            <input type="text" id="food-item" name="food-item" list="food-suggestions" placeholder="e.g. tomatoes, rice, milk" autocomplete="off" maxlength="120" required>
+                            <datalist id="food-suggestions">
+                                <option value="Tomatoes"></option>
+                                <option value="Spinach"></option>
+                                <option value="Bananas"></option>
+                                <option value="Avocado"></option>
+                                <option value="Milk"></option>
+                                <option value="Eggs"></option>
+                                <option value="Chicken"></option>
+                                <option value="Fish"></option>
+                                <option value="Potatoes"></option>
+                                <option value="Onions"></option>
+                                <option value="Carrots"></option>
+                                <option value="Cheese"></option>
+                                <option value="Avocados"></option>
+                                <option value="Bread"></option>
+                                <option value="Rice"></option>
+                                <option value="Beans"></option>
+                            </datalist>
                         </div>
                         <div class="form-group">
                             <label for="quantity">Quantity</label>
-                            <input type="text" id="quantity" name="quantity" required>
+                            <input type="text" id="quantity" name="quantity" maxlength="80" placeholder="e.g. 2 packs" required>
                         </div>
                         <div class="form-group">
                             <label for="expiry-date">Expiry Date</label>
@@ -211,33 +214,160 @@
                             <button type="button" class="category-btn" data-category="Fruit">Fruit</button>
                             <button type="button" class="category-btn" data-category="Dairy">Dairy</button>
                             <button type="button" class="category-btn" data-category="Cooked Food">Cooked Food</button>
+                            <button type="button" class="category-btn" data-category="Meat">Meat</button>
+                            <button type="button" class="category-btn" data-category="Grains">Grains</button>
+                            <button type="button" class="category-btn" data-category="Bakery">Bakery</button>
+                            <button type="button" class="category-btn" data-category="Pantry">Pantry</button>
+                            <button type="button" class="category-btn" data-category="Other">Other</button>
                         </div>
                         <div class="form-group">
                             <label for="storage-notes">Storage Notes</label>
-                            <textarea id="storage-notes" name="storage-notes" required></textarea>
+                            <textarea id="storage-notes" name="storage-notes" maxlength="500" placeholder="Suggestions appear for common foods. You can edit them or add your own notes."></textarea>
                         </div>
                         <input type="hidden" id="category" name="category">
-                        <button type="submit" class="submit-button">Add to Tracker</button>
+                        <div class="form-actions">
+                            <button type="submit" class="submit-button">Add to tracker</button>
+                            <button type="button" id="cancel-edit-btn" class="text-button hidden">Cancel edit</button>
+                        </div>
                     </form>
                 </div>
             </div>
-            <div id="tracker-dashboard" class="tracker-dashboard hidden">
-                <h3>Food Waste Tracker Dashboard</h3>
+                            <section class="food-examples" aria-labelledby="food-examples-title">
+                                <div class="food-examples-heading">
+                                    <div>
+                                        <p class="eyebrow">FRESHNESS CHECK</p>
+                                        <h3 id="food-examples-title">Example food inventory</h3>
+                                    </div>
+                                    <p>Example dates update each day. Sign in to manage your own inventory.</p>
+                                </div>
+                                <div class="food-example-grid">
+                                    <article class="food-example" data-expiry-offset="6">
+                                        <div class="food-example-title"><h4>Tomatoes</h4><span>Vegetables</span></div>
+                                        <p>Keep at room temperature until ripe.</p>
+                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                                    </article>
+                                    <article class="food-example" data-expiry-offset="2">
+                                        <div class="food-example-title"><h4>Spinach</h4><span>Vegetables</span></div>
+                                        <p>Refrigerate in a breathable container.</p>
+                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                                    </article>
+                                    <article class="food-example" data-expiry-offset="0">
+                                        <div class="food-example-title"><h4>Milk</h4><span>Dairy</span></div>
+                                        <p>Keep chilled on an inside refrigerator shelf.</p>
+                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                                    </article>
+                                    <article class="food-example" data-expiry-offset="-1">
+                                        <div class="food-example-title"><h4>Cooked rice</h4><span>Cooked food</span></div>
+                                        <p>Example item past its expiry date.</p>
+                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                                    </article>
+                                </div>
+                            </section>
+                            <div id="tracker-dashboard" class="tracker-dashboard hidden" aria-labelledby="tracker-dashboard-title">
+                <div class="dashboard-heading">
+                    <div>
+                        <p class="eyebrow">YOUR INVENTORY</p>
+                                        <h3 id="tracker-dashboard-title" tabindex="-1">Food Tracker</h3>
+                    </div>
+                    <p id="tracker-message" role="status" aria-live="polite"></p>
+                </div>
+                <div class="tracker-summary" aria-label="Inventory summary">
+                    <article class="summary-stat">
+                        <span>Items tracked</span>
+                        <strong id="total-items">0</strong>
+                    </article>
+                    <article class="summary-stat summary-stat-soon">
+                        <span>Expiring within 2 days</span>
+                        <strong id="soon-items">0</strong>
+                    </article>
+                    <article class="summary-stat summary-stat-today">
+                        <span>Expires today</span>
+                        <strong id="today-items">0</strong>
+                    </article>
+                    <article class="summary-stat summary-stat-expired">
+                        <span>Past expiry</span>
+                        <strong id="expired-items">0</strong>
+                    </article>
+                    <article class="summary-stat summary-stat-fresh">
+                        <span>Fresh</span>
+                        <strong id="fresh-items">0</strong>
+                    </article>
+                </div>
+                <section class="insights-panel" aria-labelledby="insights-title">
+                    <div>
+                        <p class="eyebrow">WASTE-REDUCTION INSIGHT</p>
+                        <h4 id="insights-title">What to use next</h4>
+                        <p id="expiry-insight" aria-live="polite">Your expiry summary will appear here.</p>
+                    </div>
+                    <p class="insight-tip">Plan a meal around items with the nearest dates. Follow package directions and local food-safety guidance; an expiry date or storage suggestion cannot determine whether food is safe to eat.</p>
+                </section>
+                <section class="charts-grid" aria-label="Inventory charts">
+                    <div class="chart-card">
+                        <h4>Items by category</h4>
+                        <div id="category-chart" class="data-chart"></div>
+                    </div>
+                    <div class="chart-card">
+                        <h4>Items by expiry status</h4>
+                        <div id="status-chart" class="data-chart"></div>
+                    </div>
+                </section>
+                <div class="tracker-controls">
+                    <label class="search-control" for="tracker-search">
+                        <span>Search inventory</span>
+                        <input type="search" id="tracker-search" placeholder="Search food or notes">
+                    </label>
+                    <label class="filter-control" for="tracker-status-filter">
+                        <span>Condition</span>
+                        <select id="tracker-status-filter">
+                            <option value="all">All items</option>
+                            <option value="expired">Expired</option>
+                            <option value="today">Expires today</option>
+                            <option value="soon">Expires in 1–2 days</option>
+                            <option value="fresh">Fresh</option>
+                            <option value="unknown">Date unavailable</option>
+                        </select>
+                    </label>
+                    <label class="filter-control" for="tracker-category-filter">
+                        <span>Category</span>
+                        <select id="tracker-category-filter">
+                            <option value="all">All categories</option>
+                            <option value="Vegetables">Vegetables</option>
+                            <option value="Fruit">Fruit</option>
+                            <option value="Dairy">Dairy</option>
+                            <option value="Cooked Food">Cooked food</option>
+                            <option value="Meat">Meat</option>
+                            <option value="Grains">Grains</option>
+                            <option value="Bakery">Bakery</option>
+                            <option value="Pantry">Pantry</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </label>
+                    <label class="filter-control" for="tracker-sort">
+                        <span>Sort by</span>
+                        <select id="tracker-sort">
+                            <option value="expiry">Expiry date (soonest)</option>
+                            <option value="name">Food name (A–Z)</option>
+                        </select>
+                    </label>
+                    <button type="button" id="clear-filters-btn" class="text-button clear-filters">Clear filters</button>
+                </div>
+                <div class="table-wrapper">
                 <table id="tracker-table">
                     <thead>
                         <tr>
-                            <th>Food Item</th>
-                            <th>Quantity</th>
-                            <th>Expiry Date</th>
-                            <th>Category</th>
-                            <th>Storage Notes</th>
-                            <th>Condition</th>
-                            <th>Action</th>
+                            <th scope="col">Food item</th>
+                            <th scope="col">Quantity</th>
+                            <th scope="col">Expiry date</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Storage notes</th>
+                            <th scope="col">Status</th>
+                            <th scope="col">Actions</th>
                         </tr>
                     </thead>
                     <tbody id="tracker-body">
                     </tbody>
                 </table>
+                </div>
             </div>
         </div>
     </section>
@@ -249,6 +379,6 @@
         </div>
     </footer>
 
-    <script src="index.js"></script>
+    <script type="module" src="index.js"></script>
 </body>
 </html>
