@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -9,18 +9,26 @@
     <link rel="stylesheet" href="style.css">
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/svg+xml" href="assets/food-tracker-icon.svg">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-</head>
+    </head>
 <body>
     <a class="skip-link" href="#contact">Skip to tracker</a>
-    <button id="install-button" class="install-button hidden">Install App</button>
-    <div id="offline-toast" class="offline-toast hidden">You are offline. The app is running in Offline Mode.</div>
-    <div id="success-toast" class="success-toast hidden" role="status" aria-live="polite">Item saved.</div>
+    <div class="install-prompt hidden">
+        <button id="install-button" class="install-button hidden">Install App</button>
+        <button type="button" class="install-dismiss" aria-label="Dismiss install prompt">&times;</button>
+    </div>
+    <div id="offline-toast" class="offline-toast hidden">No internet connection. Some features may not work until you reconnect.</div>
+    <div id="success-toast" class="success-toast hidden" role="status" aria-live="polite">
+        <span id="success-toast-message">Item saved.</span>
+        <button type="button" id="undo-action-btn" class="toast-action hidden">Undo</button>
+    </div>
     <!-- Header Section -->
     <header>
-        <nav>
+        <nav aria-label="Main navigation">
             <div class="nav-container">
-                <h1 class="logo">Smart Local Food Waste Tracker</h1>
+                <h1 class="logo">
+                    <img src="assets/food-tracker-icon.svg" alt="" width="40" height="40">
+                    <span>Smart Local Food Waste Tracker</span>
+                </h1>
                 <ul class="nav-links">
                     <li><a href="#about">About</a></li>
                     <li><a href="#features">Features</a></li>
@@ -33,11 +41,48 @@
 
     <!-- Hero Section -->
     <section id="hero">
-        <div class="hero-content">
-            <h1>Reduce Food Waste with <span class="highlight">Smart Tracking</span></h1>
-            <p class="hero-subtitle">Local Food Waste Tracker | Sustainable Solutions</p>
-            <p class="hero-description">Monitor, analyze, and minimize food waste in your community with our intelligent tracking system.</p>
-            <a href="#contact" class="cta-button">Open My Tracker</a>
+        <div class="hero-layout">
+            <div class="hero-content">
+                <p class="hero-eyebrow">SMART LOCAL FOOD WASTE TRACKER</p>
+                <h1>Made for <span class="highlight">Zambian homes</span></h1>
+                <p class="hero-subtitle">Know what you have. Use it while it is fresh.</p>
+                <p class="hero-description">A simple way to track your food, plan ahead, and waste less.</p>
+                <div class="hero-actions">
+                    <a href="#contact" class="cta-button">Open my tracker</a>
+                    <a href="#how-it-works" class="hero-secondary-link">How it works</a>
+                </div>
+                <p class="hero-trust-line">Free <span aria-hidden="true">·</span> Made in Lusaka</p>
+            </div>
+            <aside class="hero-preview" aria-hidden="true">
+                <div class="phone-frame">
+                    <div class="phone-speaker" aria-hidden="true"></div>
+                    <div class="phone-screen">
+                        <div class="phone-preview-heading">
+                            <span class="phone-preview-mark" aria-hidden="true">✦</span>
+                            <span>My food tracker</span>
+                            <span class="phone-preview-example">Example</span>
+                            <span class="phone-preview-menu" aria-hidden="true">•••</span>
+                        </div>
+                        <p class="phone-preview-greeting">Good morning</p>
+                        <p class="phone-preview-caption">Your food at a glance</p>
+                        <div class="phone-preview-stats">
+                            <div><strong>8</strong><span>Available</span></div>
+                            <div><strong>2</strong><span>Use soon</span></div>
+                        </div>
+                        <div class="phone-preview-item">
+                            <span class="phone-preview-food-icon" aria-hidden="true">🥬</span>
+                            <span><strong>Fresh greens</strong><small>Use today</small></span>
+                            <span class="phone-preview-dot" aria-hidden="true"></span>
+                        </div>
+                        <div class="phone-preview-item">
+                            <span class="phone-preview-food-icon" aria-hidden="true">🥛</span>
+                            <span><strong>Fresh milk</strong><small>Use tomorrow</small></span>
+                            <span class="phone-preview-dot phone-preview-dot-soon" aria-hidden="true"></span>
+                        </div>
+                        <div class="phone-preview-add" aria-hidden="true">+ Add food</div>
+                    </div>
+                </div>
+            </aside>
         </div>
     </section>
 
@@ -52,7 +97,7 @@
                 </div>
                 <div class="about-image">
                     <!-- Add tracker visualization here -->
-                    <div class="placeholder-image">Tracker Dashboard</div>
+                    <img src="assets/food-basket.svg" alt="Basket of fresh food" style="display:block;width:100%;height:auto">
                 </div>
             </div>
         </div>
@@ -64,18 +109,30 @@
             <h2>Key Features</h2>
             <div class="services-grid">
                 <div class="service-card">
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <rect x="8" y="11" width="32" height="29" rx="5"></rect><path d="M15 7v8m18-8v8M8 20h32m-24 8h6m4 0h6m-16 6h6"></path>
+                    </svg>
                     <h3>Expiry Overview</h3>
                     <p>See which items are fresh, nearing expiry, or past their expiry date.</p>
                 </div>
                 <div class="service-card">
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <path d="M9 17h30l-3 24H12L9 17Z"></path><path d="M17 17a7 7 0 0 1 14 0m-9 12 4 4 8-9"></path>
+                    </svg>
                     <h3>Personal Inventory</h3>
                     <p>Record quantities, categories, expiry dates, and storage notes in one place.</p>
                 </div>
                 <div class="service-card">
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <circle cx="21" cy="21" r="12"></circle><path d="m30 30 10 10M16 21h10m-5-5v10"></path>
+                    </svg>
                     <h3>Quick Filters</h3>
                     <p>Search your items and filter by condition to find what needs attention.</p>
                 </div>
                 <div class="service-card">
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <path d="M24 41S8 32 8 19a9 9 0 0 1 16-6 9 9 0 0 1 16 6c0 13-16 22-16 22Z"></path><path d="M24 31c-5-5-4-12 5-17 1 8 0 13-5 17Zm0 0c-4-4-8-4-11-3"></path>
+                    </svg>
                     <h3>Storage Guidance</h3>
                     <p>Use category-based storage notes to help keep food fresh for longer.</p>
                 </div>
@@ -86,23 +143,35 @@
     <!-- How It Works Section -->
     <section id="how-it-works">
         <div class="container">
-            <h2>How It Works</h2>
+            <h2>How It Works</h2><img src="assets/fridge.svg" alt="Fridge with food" style="display:block;width:100%;max-width:460px;height:auto;margin:0 auto 32px">
             <div class="skills-grid">
                 <div class="skill-card">
-                    <h3>Log an Item</h3>
-                    <p>Add the food name, quantity, category, expiry date, and any storage notes.</p>
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <path d="M24 8v32M8 24h32"></path><circle cx="24" cy="24" r="18"></circle>
+                    </svg>
+                    <h3>Add food</h3>
+                    <p>Type a food name or tap a recent item to add it quickly.</p>
                 </div>
                 <div class="skill-card">
-                    <h3>Review Your List</h3>
-                    <p>Your inventory is sorted by expiry date, with counts for items that are expiring or expired.</p>
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <path d="M10 36h28M13 30l8-9 6 5 10-13"></path><path d="M30 13h7v7"></path>
+                    </svg>
+                    <h3>See what to use first</h3>
+                    <p>Expiry alerts and reminders help you prioritize food that needs attention.</p>
                 </div>
                 <div class="skill-card">
-                    <h3>Find What Matters</h3>
-                    <p>Search food names and notes, or filter the list by condition.</p>
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <circle cx="24" cy="24" r="17"></circle><path d="M24 13v12l9 5"></path><path d="M16 6h16"></path>
+                    </svg>
+                    <h3>Save money</h3>
+                    <p>Track kwacha saved by using or donating food, and kwacha lost to waste.</p>
                 </div>
                 <div class="skill-card">
-                    <h3>Use Food in Time</h3>
-                    <p>Check the tracker regularly and prioritize items approaching their expiry date.</p>
+                    <svg class="card-icon" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                        <path d="M24 41s15-7 15-20V10l-15-5L9 10v11c0 13 15 20 15 20Z"></path><path d="m17 24 5 5 10-11"></path>
+                    </svg>
+                    <h3>Keep going when power fails</h3>
+                    <p>Keep going when power fails: use Power is off mode to see which food to eat first.</p>
                 </div>
             </div>
         </div>
@@ -119,11 +188,7 @@
                 </div>
                 <div class="project-card">
                     <h3>Your Inventory</h3>
-                    <p>Food entries are linked to your account. The database must have row-level security enabled to restrict access to your own records.</p>
-                </div>
-                <div class="project-card">
-                    <h3>Offline Availability</h3>
-                    <p>The app shell can be cached for offline access. Signing in and saving or syncing food entries require an internet connection.</p>
+                    <p>Your food records are connected to your account and are intended to be private to you. You can export your records or request account deletion below.</p>
                 </div>
             </div>
         </div>
@@ -144,7 +209,11 @@
                     <div id="auth-section">
                         <p id="auth-message" class="auth-message" role="status" aria-live="polite"></p>
                         <div id="auth-forms">
-                            <form id="signup-form" class="auth-form">
+                            <div class="auth-switch" role="group" aria-label="Choose an account action">
+                                <button type="button" class="auth-switch-button selected" data-auth-mode="login" aria-pressed="true">Log in</button>
+                                <button type="button" class="auth-switch-button" data-auth-mode="signup" aria-pressed="false">Create account</button>
+                            </div>
+                            <form id="signup-form" class="auth-form hidden">
                                 <h3>Sign Up</h3>
                                 <div class="form-group">
                                     <label for="signup-email">Email</label>
@@ -152,7 +221,10 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="signup-password">Password</label>
-                                    <input type="password" id="signup-password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+                                    <div class="password-input-group">
+                                        <input type="password" id="signup-password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+                                        <button type="button" class="password-toggle" data-password-toggle="signup-password" aria-label="Show password" aria-pressed="false">Show</button>
+                                    </div>
                                     <small id="password-hint">Use at least 8 characters.</small>
                                 </div>
                                 <button type="submit" class="submit-button">Sign Up</button>
@@ -165,7 +237,10 @@
                                 </div>
                                 <div class="form-group">
                                     <label for="login-password">Password</label>
-                                    <input type="password" id="login-password" autocomplete="current-password" required>
+                                    <div class="password-input-group">
+                                        <input type="password" id="login-password" autocomplete="current-password" required>
+                                        <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password" aria-pressed="false">Show</button>
+                                    </div>
                                 </div>
                                 <button type="submit" class="submit-button">Log In</button>
                                 <button type="button" id="reset-password-btn" class="text-button">Forgot password?</button>
@@ -174,6 +249,8 @@
                         <div id="user-info" class="hidden">
                             <p>Welcome, <span id="user-email"></span>!</p>
                             <a id="user-dashboard-link" class="dashboard-link" href="#tracker-dashboard">Open My Tracker</a>
+                            <button type="button" id="export-data-btn" class="text-button">Download my data</button>
+                            <button type="button" id="delete-account-btn" class="text-button">Delete my account</button>
                             <button id="logout-btn" class="submit-button">Log Out</button>
                         </div>
                     </div>
@@ -181,6 +258,9 @@
                         <div class="form-group">
                             <label for="food-item">Food Item Name</label>
                             <input type="text" id="food-item" name="food-item" list="food-suggestions" placeholder="e.g. tomatoes, rice, milk" autocomplete="off" maxlength="120" required>
+                            <p id="food-name-hint" class="food-name-hint hidden" role="status">This looks like several foods. <button type="button" id="add-foods-from-hint" class="inline-button">Add them separately</button></p>
+                            <div id="recent-food-chips" class="recent-food-chips hidden" role="group" aria-label="Recent foods"></div>
+                            <button type="button" id="leftover-food-btn" class="text-button">Leftover</button>
                             <datalist id="food-suggestions">
                                 <option value="Tomatoes"></option>
                                 <option value="Spinach"></option>
@@ -198,15 +278,46 @@
                                 <option value="Bread"></option>
                                 <option value="Rice"></option>
                                 <option value="Beans"></option>
+                                <option value="Nshima"></option>
+                                <option value="Leftover nshima"></option>
+                                <option value="Kapenta"></option>
+                                <option value="Rape"></option>
                             </datalist>
                         </div>
                         <div class="form-group">
                             <label for="quantity">Quantity</label>
-                            <input type="text" id="quantity" name="quantity" maxlength="80" placeholder="e.g. 2 packs" required>
+                            <div class="quantity-input-group">
+                                <input type="number" id="quantity" name="quantity" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 2" required>
+                                <label class="visually-hidden" for="quantity-unit">Unit</label>
+                                <select id="quantity-unit" name="quantity-unit" aria-label="Quantity unit">
+                                    <option value="pieces">pieces</option>
+                                    <option value="kg">kg</option>
+                                    <option value="g">g</option>
+                                    <option value="L">L</option>
+                                    <option value="ml">ml</option>
+                                    <option value="packs">packs</option>
+                                    <option value="portions">portions</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="item-cost">Cost paid (K) (optional)</label>
+                            <input type="number" id="item-cost" name="cost" min="0" step="0.01" inputmode="decimal" aria-describedby="item-cost-error">
+                            <p id="item-cost-error" class="field-error hidden"></p>
                         </div>
                         <div class="form-group">
                             <label for="expiry-date">Expiry Date</label>
                             <input type="date" id="expiry-date" name="expiry-date" required>
+                            <p id="expiry-suggestion" class="field-hint" role="status"></p>
+                            <p class="catalogue-disclaimer">Food date suggestions are estimates only. Prefer package dates and follow local food-safety guidance.</p>
+                        </div>
+                        <div class="form-group">
+                            <label for="storage-location">Storage location</label>
+                            <select id="storage-location" name="storageLocation">
+                                <option value="fridge">Fridge</option>
+                                <option value="room">Room temperature</option>
+                                <option value="freezer">Freezer</option>
+                            </select>
                         </div>
                         <div class="category-tags">
                             <label>Quick Category Tags:</label>
@@ -230,39 +341,31 @@
                             <button type="button" id="cancel-edit-btn" class="text-button hidden">Cancel edit</button>
                         </div>
                     </form>
+                    <button type="button" id="open-batch-form" class="text-button batch-mode-button">Add several foods</button>
+                    <form id="batch-form" class="batch-form hidden" novalidate>
+                        <div class="batch-heading">
+                            <div>
+                                <h3>Add several foods</h3>
+                                <p>Enter up to 20 foods. Every row must be valid before anything is saved.</p>
+                            </div>
+                            <button type="button" id="close-batch-form" class="text-button">Back to single item</button>
+                        </div>
+                        <div class="form-group shared-expiry-group">
+                            <label for="batch-shared-expiry">Same expiry date for all (optional)</label>
+                            <div class="shared-expiry-controls">
+                                <input type="date" id="batch-shared-expiry">
+                                <button type="button" id="apply-shared-expiry" class="text-button">Apply to empty dates</button>
+                            </div>
+                        </div>
+                        <div id="batch-rows" class="batch-rows"></div>
+                        <p id="batch-limit-message" class="batch-limit-message" role="status" aria-live="polite">3 of 20 rows</p>
+                        <div class="form-actions">
+                            <button type="button" id="add-batch-row" class="text-button">Add another food</button>
+                            <button type="submit" class="submit-button">Save all</button>
+                        </div>
+                    </form>
                 </div>
             </div>
-                            <section class="food-examples" aria-labelledby="food-examples-title">
-                                <div class="food-examples-heading">
-                                    <div>
-                                        <p class="eyebrow">FRESHNESS CHECK</p>
-                                        <h3 id="food-examples-title">Example food inventory</h3>
-                                    </div>
-                                    <p>Example dates update each day. Sign in to manage your own inventory.</p>
-                                </div>
-                                <div class="food-example-grid">
-                                    <article class="food-example" data-expiry-offset="6">
-                                        <div class="food-example-title"><h4>Tomatoes</h4><span>Vegetables</span></div>
-                                        <p>Keep at room temperature until ripe.</p>
-                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
-                                    </article>
-                                    <article class="food-example" data-expiry-offset="2">
-                                        <div class="food-example-title"><h4>Spinach</h4><span>Vegetables</span></div>
-                                        <p>Refrigerate in a breathable container.</p>
-                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
-                                    </article>
-                                    <article class="food-example" data-expiry-offset="0">
-                                        <div class="food-example-title"><h4>Milk</h4><span>Dairy</span></div>
-                                        <p>Keep chilled on an inside refrigerator shelf.</p>
-                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
-                                    </article>
-                                    <article class="food-example" data-expiry-offset="-1">
-                                        <div class="food-example-title"><h4>Cooked rice</h4><span>Cooked food</span></div>
-                                        <p>Example item past its expiry date.</p>
-                                        <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
-                                    </article>
-                                </div>
-                            </section>
                             <div id="tracker-dashboard" class="tracker-dashboard hidden" aria-labelledby="tracker-dashboard-title">
                 <div class="dashboard-heading">
                     <div>
@@ -271,9 +374,40 @@
                     </div>
                     <p id="tracker-message" role="status" aria-live="polite"></p>
                 </div>
+                <section class="power-cut-control" aria-label="Power cut tracking">
+                    <button type="button" id="power-cut-start" class="text-button">Power is off</button>
+                    <button type="button" id="power-cut-end" class="text-button hidden">Power is back</button>
+                </section>
+                <section class="reminder-control" aria-label="Food reminders">
+                    <button type="button" id="enable-reminders" class="text-button">Enable reminders</button>
+                    <p id="reminder-message" role="status" aria-live="polite"></p>
+                </section>
+                <section id="power-cut-panel" class="power-cut-panel hidden" aria-labelledby="power-cut-title">
+                    <h4 id="power-cut-title">Power cut</h4>
+                    <p id="power-cut-timer" role="status" aria-live="polite">Elapsed: 0 hours, 0 minutes.</p>
+                    <div class="power-cut-lists">
+                        <div>
+                            <h5>Eat or cook first</h5>
+                            <ul id="power-cut-fridge-items"></ul>
+                        </div>
+                        <div>
+                            <h5>Freezer: keep closed</h5>
+                            <ul id="power-cut-freezer-items"></ul>
+                        </div>
+                    </div>
+                    <ul class="power-cut-tips">
+                        <li>Keep fridge and freezer doors closed.</li>
+                        <li>Cook meat and fish first.</li>
+                        <li>Eat cooked leftovers first.</li>
+                        <li>Use ice or cold packs in a cooler if the cut is long.</li>
+                    </ul>
+                    <p class="power-cut-disclaimer">This is general guidance based on how long food has been without refrigeration. When in doubt, throw it out.</p>
+                </section>
+                <p id="power-cut-summary" class="power-cut-summary hidden" role="status" aria-live="polite"></p>
+                <p id="expiry-alert" class="expiry-alert" role="status" aria-live="polite"><strong>Expiry alert:</strong> Nothing is close to expiry.</p>
                 <div class="tracker-summary" aria-label="Inventory summary">
                     <article class="summary-stat">
-                        <span>Items tracked</span>
+                        <span>Available items</span>
                         <strong id="total-items">0</strong>
                     </article>
                     <article class="summary-stat summary-stat-soon">
@@ -300,6 +434,20 @@
                         <p id="expiry-insight" aria-live="polite">Your expiry summary will appear here.</p>
                     </div>
                     <p class="insight-tip">Plan a meal around items with the nearest dates. Follow package directions and local food-safety guidance; an expiry date or storage suggestion cannot determine whether food is safe to eat.</p>
+                </section>
+                <section class="waste-report" aria-labelledby="waste-report-title" aria-live="polite">
+                    <div class="waste-report-heading">
+                        <h4 id="waste-report-title">Waste report</h4>
+                        <label for="waste-report-period">Period</label>
+                        <select id="waste-report-period">
+                            <option value="all_time">All time</option>
+                            <option value="week">Last 7 days</option>
+                            <option value="month">Last 30 days</option>
+                        </select>
+                    </div>
+                    <p id="waste-report-counts"></p>
+                    <p id="waste-report-values"></p>
+                    <p id="waste-report-missing-cost" class="hidden"></p>
                 </section>
                 <section class="charts-grid" aria-label="Inventory charts">
                     <div class="chart-card">
@@ -357,10 +505,12 @@
                         <tr>
                             <th scope="col">Food item</th>
                             <th scope="col">Quantity</th>
+                            <th scope="col">Cost</th>
+                            <th scope="col">Storage location</th>
                             <th scope="col">Expiry date</th>
                             <th scope="col">Category</th>
                             <th scope="col">Storage notes</th>
-                            <th scope="col">Status</th>
+                            <th scope="col">Expiry status</th>
                             <th scope="col">Actions</th>
                         </tr>
                     </thead>
@@ -368,16 +518,86 @@
                     </tbody>
                 </table>
                 </div>
+                <section class="item-history" aria-labelledby="item-history-title">
+                    <div class="item-history-heading">
+                        <div>
+                            <p class="eyebrow">YOUR FOOD JOURNEY</p>
+                            <h4 id="item-history-title">History</h4>
+                        </div>
+                        <p>Used, donated, and discarded items appear here, newest first.</p>
+                    </div>
+                    <ul id="item-history-list" class="item-history-list"></ul>
+                </section>
+                <section class="food-examples" aria-labelledby="food-examples-title">
+                    <div class="food-examples-heading">
+                        <div>
+                            <p class="eyebrow">FOOD INSPIRATION · DEMO</p>
+                            <h4 id="food-examples-title">Example foods</h4>
+                        </div>
+                        <p>Illustrations and dates below are demo examples, not items in your inventory.</p>
+                    </div>
+                    <div class="food-example-grid">
+                        <article class="food-example" data-expiry-offset="2">
+                            <span class="food-illustration" aria-hidden="true">🌽</span>
+                            <div class="food-example-title"><h5>Nshima</h5><span>Cooked food</span></div>
+                            <p>Store leftovers promptly in a covered container.</p>
+                            <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                        </article>
+                        <article class="food-example" data-expiry-offset="3">
+                            <span class="food-illustration" aria-hidden="true">🐟</span>
+                            <div class="food-example-title"><h5>Kapenta</h5><span>Fish</span></div>
+                            <p>Keep dried fish sealed and away from moisture.</p>
+                            <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                        </article>
+                        <article class="food-example" data-expiry-offset="1">
+                            <span class="food-illustration" aria-hidden="true">🥬</span>
+                            <div class="food-example-title"><h5>Rape</h5><span>Vegetables</span></div>
+                            <p>Keep leafy greens cool and use while fresh.</p>
+                            <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                        </article>
+                        <article class="food-example" data-expiry-offset="4">
+                            <span class="food-illustration" aria-hidden="true">🍅</span>
+                            <div class="food-example-title"><h5>Tomatoes</h5><span>Vegetables</span></div>
+                            <p>Keep at room temperature until ripe.</p>
+                            <div class="food-example-footer"><span class="example-expiry"></span><span class="condition-badge"></span></div>
+                        </article>
+                    </div>
+                </section>
             </div>
         </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 Smart Local Food Waste Tracker. Developed by Micheal Lungu.</p>
+    <footer class="site-footer">
+        <div class="site-footer-inner">
+            <div class="site-footer-main">
+                <a class="site-footer-brand" href="#hero">
+                    <img src="assets/food-tracker-icon.svg" alt="" width="40" height="40">
+                    <span>Smart Local Food Waste Tracker</span>
+                </a>
+                <p class="site-footer-tagline">Know what you have. Use it while it is fresh.</p>
+                <nav class="site-footer-nav" aria-label="Footer navigation">
+                    <a href="#about">About</a>
+                    <a href="#how-it-works">How it works</a>
+                    <a href="#contact">My Tracker</a>
+                </nav>
+            </div>
+            <div class="site-footer-bottom">
+                <p>Made for homes in Lusaka, Zambia.</p>
+                <p>&copy; 2026 Micheal Lungu</p>
+            </div>
         </div>
     </footer>
+
+    <dialog id="item-confirm-dialog" aria-labelledby="item-confirm-title" aria-describedby="item-confirm-message">
+        <form method="dialog" class="confirmation-content">
+            <h2 id="item-confirm-title">Confirm action</h2>
+            <p id="item-confirm-message"></p>
+            <div class="form-actions">
+                <button type="submit" value="cancel" id="item-confirm-cancel" class="text-button" autofocus>Cancel</button>
+                <button type="submit" value="confirm" id="item-confirm-accept" class="delete-btn">Confirm</button>
+            </div>
+        </form>
+    </dialog>
 
     <script type="module" src="index.js"></script>
 </body>

@@ -1,10 +1,12 @@
-const CACHE_NAME = 'food-tracker-shell-v3';
+const CACHE_NAME = 'food-tracker-shell-v9';
 const APP_SHELL = [
     './',
     './index.html',
     './style.css',
     './index.js',
+    './firebase.js',
     './tracker-domain.js',
+    './tracker-offline.js',
     './manifest.json',
     './assets/food-tracker-icon.svg'
 ];
@@ -37,8 +39,17 @@ self.addEventListener('fetch', event => {
     if (SHELL_URLS.has(request.url)) {
         event.respondWith(
             caches.open(CACHE_NAME)
-                .then(cache => cache.match(request))
-                .then(cached => cached || fetch(request))
+                .then(async cache => {
+                    try {
+                        const response = await fetch(request, { cache: 'no-cache' });
+                        if (response.ok) await cache.put(request, response.clone());
+                        return response;
+                    } catch (error) {
+                        const cached = await cache.match(request);
+                        if (cached) return cached;
+                        throw error;
+                    }
+                })
         );
         return;
     }
